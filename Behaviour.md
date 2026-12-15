@@ -26,8 +26,15 @@ VTX on R3:
   0.25-4 MHz, in-place mode switch, peak-hold, re-arm, gain and options, and
   legacy reads while hopping.
 - **Unmodified FPVRaceOne** tunes the C5, follows its RSSI and times laps.
+- **60-minute soak:** modes switched every 30 s, 4 MHz readouts and legacy
+  reads throughout: no CRC, sequence, bus or register errors, no restarts.
 - **Separation:** in multi-channel mode the VTX channel reads ~30 dB above
   the other seven RaceBand channels.
+- **Near/far:** a DJI O4 4 in from the receiver on an adjacent channel
+  costs a far quad about 2 dB (multi-channel mode) or under 1.5 dB (RX5808
+  mode, like a real RX5808); nothing on a distant channel.
+- **Noise floor:** the same on all eight RaceBand channels (within
+  0.5 dB) across power cycles.
 
 The full test history is in the
 [development log](Development-Log).
@@ -38,10 +45,11 @@ The full test history is in the
   hardware, so video will be its own mode (6-bit composite through a
   resistor ladder, after [C5VRX](https://github.com/Twotoz/C5VRX)).
 - **Antenna:** needed for RX5808 sensitivity; without it the receiver only
-  responds within a few metres (see [Lap timers](Lap-Timers#lap-timers-antenna-or-no-antenna)).
-- **Overload:** a VTX within a few cm clips the C5's input (at 25 mW, about
-  5 cm on the bench), ~4 dB later than an RX5808 saturates; near/far
-  behaviour with two VTXs at race power is not yet measured.
+  sees a 25 mW quad within about 2-3 ft (see [Lap timers](Lap-Timers#lap-timers-antenna-or-no-antenna)).
+- **Overload:** with the antenna, a nearby VTX clips the C5's input (at
+  25 mW within about 5 cm; at 600 mW across most of a room), ~4 dB later
+  than an RX5808 saturates. A second quad 4 in away on an adjacent channel
+  costs the timed quad about 2 dB.
 - **RSSI curve accuracy:** matched to two RX5808 modules on one channel
   (R3); thresholds still need calibrating per receiver, as with an RX5808.
 - **No Wi-Fi** on the receiver chip: the radio is used as the receiver.

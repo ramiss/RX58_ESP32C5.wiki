@@ -16,7 +16,7 @@ The host interface is specified in the
 (CC BY 4.0, so hosts under any license can implement it). This README
 covers the hardware, flashing, and how to integrate a host.
 
-> **Status: pre-release (firmware 0.9, interface v0.9.8).** RX5808 mode,
+> **Status: pre-release (firmware 0.9, interface v0.9.9).** RX5808 mode,
 > multi-channel mode and the bus extension are implemented and bench-tested
 > (see [What's verified](Behaviour#whats-verified)), and the RSSI pin is matched to
 > real RX5808 modules ([RSSI curve](Hardware#rssi-curve)). Composite video is
