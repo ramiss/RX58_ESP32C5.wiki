@@ -1,33 +1,7 @@
 
-Firmware that turns a **Seeed Studio XIAO ESP32-C5** into a drop-in
-replacement for the **RX5808** 5.8 GHz FPV receiver module, plus a
-**multi-channel mode** that measures up to **8 channels at once** (about
-1,000 readings per second each) from one receiver - for lap timing or as a spectrum analyzer.
-
-- **Legacy hosts need no changes.** The C5 speaks the RX5808's 3-wire bus
-  and drives an analog RSSI pin; an unmodified FPVRaceOne tunes it and times
-  laps with it.
-- **New hosts get more:** register read-back, digital RSSI in 1/16 dB,
-  per-channel peak-hold with timestamps, and up to 4 MHz readout over the
-  same three wires.
-
-The host interface is specified in the
-**[RX58_ESP32C5 SPI Interface datasheet](Datasheet)**
-(CC BY 4.0, so hosts under any license can implement it). This README
-covers the hardware, flashing, and how to integrate a host.
-
-> **Status: pre-release (firmware 0.9, interface v0.9.9).** RX5808 mode,
-> multi-channel mode and the bus extension are implemented and bench-tested
-> (see [What's verified](Behaviour#whats-verified)), and the RSSI pin is matched to
-> real RX5808 modules ([RSSI curve](Hardware#rssi-curve)). Composite video is
-> planned (video mode) but not implemented yet.
-
----
 
 ## At a glance
 
-| | |
-|---|---|
 | Board | Seeed Studio XIAO ESP32-C5 with its U.FL antenna (no other RF parts; lap timers may leave the antenna off) |
 | Host interface | RX5808 / RTC6715 3-wire bus (DATA, SELECT, CLOCK), LSB first, 25-bit frames |
 | Bus speed | Any host speed up to **4 MHz** (writes and fast readout) |
@@ -43,8 +17,6 @@ covers the hardware, flashing, and how to integrate a host.
 | Logic | **3.3 V, not 5 V tolerant** (level-shift 5 V hosts) |
 | Video | Planned (video mode); not in this firmware |
 | Audio | No |
-
----
 
 ## Pages
 
