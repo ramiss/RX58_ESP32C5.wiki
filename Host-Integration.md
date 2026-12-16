@@ -21,8 +21,9 @@ receivers can share DATA and CLOCK with separate SELECT lines.
 
 Every power-on starts in RX5808 mode. A host that wants more:
 
-1.  **Detect:** read register 0x0E. **0xC5009** means an RX58\_ESP32C5 (protocol  
-    0.9); a real RX5808 reads 0xFFFFF through a pull-up.
+1.  **Detect:** read register 0x0E. **0xC5xxx** means an RX58\_ESP32C5 with  
+    protocol version xxx (0xC500B = 0.11); a real RX5808 reads 0xFFFFF through  
+    a pull-up.
 2.  **Switch mode:** EXT write MODE = 1 (register 0x0E, data `0x00001`). The  
     switch happens in place in under 1 ms; confirm it by reading the INFO  
     block (mode byte = 1, "switching" flag clear).
@@ -37,7 +38,7 @@ Every power-on starts in RX5808 mode. A host that wants more:
 
 ```c
 // Sketch (host side). ext(sub, value) = write register 0x0E, (sub &lt;&lt; 16) | value.
-if (rx_read(0x0E) == 0xC5009) {
+if ((rx_read(0x0E) >> 12) == 0xC5) {
     ext(0x0, 1);                                   // MODE = multi-channel
     for (int s = 0; s &lt; 8; ++s) ext(0x1 + s, raceband[s]);
     for (;;) {                                     // every 5-10 ms

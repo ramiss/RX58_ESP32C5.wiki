@@ -13,6 +13,7 @@
 | Digital RSSI | 1/16 dB, peak-hold per channel with the time of the peak |
 | Register read-back | Yes (RotorHazard's register check passes) |
 | Boot | Bus accepts frames 51 ms after power-on |
+| Firmware updates | USB, or over Wi-Fi from a phone without unplugging it ([Updating over Wi-Fi](Flashing#updating-over-wi-fi)) |
 | Supply | 5 V on the 5V pin, or USB-C |
 | Logic | **3.3 V, not 5 V tolerant** (level-shift 5 V hosts) |
 | Video | Planned (video mode); not in this firmware |

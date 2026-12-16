@@ -11,7 +11,13 @@ python -m venv .venv
 .\tools\pio.ps1 run                                       # build the receiver
 .\tools\pio.ps1 run -t upload --upload-port COM7          # flash (no BOOT button needed)
 .\tools\pio.ps1 device monitor --port COM7                # console
+.\tools\flash.ps1 c5                                      # flash, port found by itself
+.\tools\flash.ps1 c6                                      # flash the C6 bus tester (tools/spi_host)
 ```
+
+`flash.ps1` asks each Espressif port which board it is, so the receiver and  
+the test host can both stay plugged in. VS Code has the same as tasks  
+(**Flash C5 receiver**, **Flash C6 bus tester**).
 
 The image is `.pio\build\xiao_c5\firmware.factory.bin`. The first build  
 downloads ESP-IDF into `%USERPROFILE%\.pio-c5`. Flash mode must stay DIO  
