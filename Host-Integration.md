@@ -15,7 +15,10 @@ The receiver behaves like an RX5808 in SPI mode:
 
 Frames of 25 to 32 clocks are accepted at any speed up to 4 MHz;  
 back-to-back frames with only 1.5 µs between them are fine. Several  
-receivers can share DATA and CLOCK with separate SELECT lines.
+receivers can share DATA and CLOCK with separate SELECT lines. DATA must  
+be held through each CLOCK high phase; **hosts using an SPI peripheral  
+must send 32-clock write frames**, because a 25-bit hardware transfer can  
+drop the last bit (datasheet 3.3).
 
 ### Extension-aware hosts (multi-channel)
 
@@ -56,7 +59,8 @@ RSSI values are unsigned 16-bit in 1/16 dB (= 16 × (dBFS + 100) in this
 firmware); compare them between slots of one receiver, and calibrate  
 thresholds per receiver as with an RX5808.
 
-Everything else (block layouts, timing, the EXT sub-registers, gain and  
+Everything else (block layouts, edge timing, the EXT sub-registers, gain and  
 smoothing options, re-arm for retries, power-on defaults, what happens after  
-a receiver restart) is in the  
+a receiver restart, update mode, band scan, a host checklist and how to  
+debug a host from the receiver's console) is in the  
 \*\*[datasheet](Datasheet)\*\*.
