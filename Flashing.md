@@ -65,3 +65,10 @@ at its no-signal level. It goes back to normal by itself after an update,
 from the page's **Leave update mode** button, or after 10 minutes with no  
 upload. If the new firmware fails to start, the receiver goes back to the  
 previous one on its next power-on.
+
+### Updating from the host, over the bus
+
+From firmware 0.12 a host that has the image itself (for example, FPV  
+Scanner Plus, which gets it from its phone app) can write it to the receiver  
+over the same 3 wires, with no Wi-Fi. This needs support in the host:  
+[datasheet 7.6](Datasheet#76-firmware-update-over-the-bus).

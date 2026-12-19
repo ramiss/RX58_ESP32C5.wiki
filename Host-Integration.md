@@ -25,7 +25,7 @@ drop the last bit (datasheet 3.3).
 Every power-on starts in RX5808 mode. A host that wants more:
 
 1.  **Detect:** read register 0x0E. **0xC5xxx** means an RX58\_ESP32C5 with  
-    protocol version xxx (0xC500B = 0.11); a real RX5808 reads 0xFFFFF through  
+    protocol version xxx (0xC500C = 0.12); a real RX5808 reads 0xFFFFF through  
     a pull-up.
 2.  **Switch mode:** EXT write MODE = 1 (register 0x0E, data `0x00001`). The  
     switch happens in place in under 1 ms; confirm it by reading the INFO  
